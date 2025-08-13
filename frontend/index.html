@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Interview Bot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="card">
+    <h1>AI Interview Bot</h1>
+
+    <label for="candidateName">Candidate Name:</label>
+    <input id="candidateName" value="kaushik" autocomplete="off" />
+
+    <label for="roleTitle">Role Title:</label>
+    <input id="roleTitle" value="data scientist" autocomplete="off" />
+
+    <label for="roleDescription">Role Description:</label>
+    <textarea id="roleDescription" rows="4">Analyze large datasets to extract insights, build predictive models, and support business decision-making. Strong skills in Python, machine learning, and data visualization required.</textarea>
+
+    <label for="resume">Upload Resume (PDF):</label>
+    <input id="resume" type="file" accept="application/pdf" />
+
+    <button id="startBtn">Start Interview</button>
+
+    <hr />
+
+    <div id="interview-section" style="display:none;">
+      <h2 id="greeting"></h2>
+
+      <ol id="questions"></ol>
+
+      <div id="controls">
+        <video id="preview" autoplay muted playsinline style="display:none;"></video>
+
+        <div class="button-group">
+          <button id="playQuestionBtn" disabled>Play Question</button>
+          <button id="startRecordBtn" disabled>Start Recording</button>
+          <button id="stopRecordBtn" disabled>Stop Recording</button>
+        </div>
+
+        <div id="transcript"></div>
+
+        <div class="button-group">
+          <button id="nextQuestionBtn" disabled>Next Question</button>
+          <button id="finishBtn" disabled>Finish & Evaluate</button>
+        </div>
+      </div>
+    </div>
+
+    <pre id="rawOutput"></pre>
+  </div>
+
+  <!-- Load script with defer to ensure DOM is loaded -->
+  <script src="script.js" defer></script>
+</body>
+</html>
